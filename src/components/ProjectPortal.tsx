@@ -49,159 +49,133 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
   ];
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="min-h-screen bg-surface pb-20">
       {/* Header */}
-      <div className="bg-surface-elevated border-b border-border px-6 py-4">
-        <div className="flex justify-between items-start">
-          <div>
-            <h1 className="text-2xl font-semibold text-foreground">
-              Good Morning, On Behalf of: {userName}
-            </h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              It's {currentDate}
-            </p>
-          </div>
-          <Button onClick={onNavigateToNotes} className="gap-2">
-            <FileText size={16} />
-            Upload Notes
-            <ArrowRight size={16} />
-          </Button>
+      <div className="bg-surface-elevated border-b border-border px-4 py-4">
+        <div>
+          <h1 className="text-lg sm:text-xl font-semibold text-foreground">
+            Good Morning, {userName}
+          </h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+            {currentDate}
+          </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Action Items */}
-          <div className="lg:col-span-2">
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="flex items-center gap-2">
-                  <CheckCircle className="text-primary" size={20} />
-                  Awaiting Your Action
-                </CardTitle>
-                <Button variant="ghost" size="icon">
-                  <MoreHorizontal size={16} />
-                </Button>
-              </CardHeader>
-              <CardContent>
-                {actionItems.length > 0 ? (
-                  <div className="space-y-3">
-                    {actionItems.map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex items-center justify-between p-3 rounded-lg border border-border hover:bg-accent/50 transition-colors"
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="w-2 h-2 rounded-full bg-primary"></div>
-                          <span className="text-sm font-medium">{item.title}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Badge 
-                            variant={item.priority === 'high' ? 'destructive' : 'secondary'}
-                            className="text-xs"
-                          >
-                            {item.priority}
-                          </Badge>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8">
-                    <p className="text-muted-foreground">You're all caught up on your tasks.</p>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* Timely Suggestions */}
-            <Card className="mt-6">
-              <CardHeader>
-                <CardTitle>Timely Suggestions</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-center py-8">
-                  <p className="text-muted-foreground">Here's where you'll get updates on your active items.</p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Announcements & Quick Actions */}
-          <div className="space-y-6">
-            {/* Announcements */}
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="flex items-center gap-2">
-                  <Bell className="text-primary" size={20} />
-                  Announcements
-                  <Badge variant="secondary" className="ml-2">
-                    {announcements.length} of 2
-                  </Badge>
-                </CardTitle>
-                <div className="flex gap-1">
-                  <Button variant="ghost" size="icon">
-                    <ArrowRight size={16} />
-                  </Button>
-                  <Button variant="ghost" size="icon">
-                    <ArrowRight size={16} className="rotate-180" />
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {announcements.map((announcement) => (
+      <div className="px-4 py-4 space-y-4">
+        {/* Action Items */}
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2 text-base">
+              <CheckCircle className="text-primary" size={18} />
+              Awaiting Your Action
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-0">
+            {actionItems.length > 0 ? (
+              <div className="space-y-2">
+                {actionItems.map((item) => (
                   <div
-                    key={announcement.id}
-                    className="p-3 rounded-lg bg-primary/5 border border-primary/20"
+                    key={item.id}
+                    className="flex items-center justify-between p-3 rounded-lg border border-border hover:bg-accent/50 transition-colors"
                   >
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded bg-primary/10 flex items-center justify-center flex-shrink-0">
-                        <Bell size={14} className="text-primary" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h4 className="font-medium text-sm text-foreground">
-                          {announcement.title}
-                        </h4>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          {announcement.content}
-                        </p>
-                      </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
+                      <span className="text-sm font-medium">{item.title}</span>
                     </div>
+                    <Badge 
+                      variant={item.priority === 'high' ? 'destructive' : 'secondary'}
+                      className="text-xs"
+                    >
+                      {item.priority}
+                    </Badge>
                   </div>
                 ))}
-              </CardContent>
-            </Card>
+              </div>
+            ) : (
+              <div className="text-center py-6">
+                <p className="text-muted-foreground text-sm">You're all caught up on your tasks.</p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
 
-            {/* Your Top Apps */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Your Top Apps</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer">
-                  <div className="w-8 h-8 rounded bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
-                    <span className="text-white text-xs font-bold">F</span>
+        {/* Announcements */}
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center justify-between text-base">
+              <div className="flex items-center gap-2">
+                <Bell className="text-primary" size={18} />
+                Announcements
+              </div>
+              <Badge variant="secondary" className="text-xs">
+                {announcements.length} of 2
+              </Badge>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-0 space-y-3">
+            {announcements.map((announcement) => (
+              <div
+                key={announcement.id}
+                className="p-3 rounded-lg bg-primary/5 border border-primary/20"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Bell size={12} className="text-primary" />
                   </div>
-                  <span className="text-sm font-medium">Finances</span>
-                </div>
-                
-                <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/10 border border-primary/20 cursor-pointer">
-                  <div className="w-8 h-8 rounded bg-primary flex items-center justify-center">
-                    <span className="text-primary-foreground text-xs font-bold">A</span>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-medium text-sm text-foreground">
+                      {announcement.title}
+                    </h4>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {announcement.content}
+                    </p>
                   </div>
-                  <span className="text-sm font-medium">Academics</span>
                 </div>
-                
-                <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer">
-                  <div className="w-8 h-8 rounded bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center">
-                    <span className="text-white text-xs font-bold">P</span>
-                  </div>
-                  <span className="text-sm font-medium">Personal Information</span>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        {/* Your Top Apps */}
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base">Your Top Apps</CardTitle>
+          </CardHeader>
+          <CardContent className="pt-0 space-y-2">
+            <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer">
+              <div className="w-6 h-6 rounded bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                <span className="text-white text-xs font-bold">F</span>
+              </div>
+              <span className="text-sm font-medium">Finances</span>
+            </div>
+            
+            <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/10 border border-primary/20 cursor-pointer">
+              <div className="w-6 h-6 rounded bg-primary flex items-center justify-center">
+                <span className="text-primary-foreground text-xs font-bold">A</span>
+              </div>
+              <span className="text-sm font-medium">Academics</span>
+            </div>
+            
+            <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer">
+              <div className="w-6 h-6 rounded bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center">
+                <span className="text-white text-xs font-bold">P</span>
+              </div>
+              <span className="text-sm font-medium">Personal Information</span>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Floating Action Button */}
+      <div className="fixed bottom-6 right-6">
+        <Button
+          onClick={onNavigateToNotes}
+          size="icon"
+          className="w-14 h-14 rounded-full shadow-lg hover:shadow-xl transition-shadow"
+        >
+          <FileText size={20} />
+        </Button>
       </div>
     </div>
   );
