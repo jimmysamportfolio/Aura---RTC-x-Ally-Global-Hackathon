@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Bell, CheckCircle, FileText, ArrowRight, MoreHorizontal, Plus } from 'lucide-react';
 import NotesModal from './NotesModal';
+import { useAuth } from '@/hooks/useAuth';
 
 interface ProjectPortalProps {
   projectName: string;
@@ -13,6 +15,7 @@ interface ProjectPortalProps {
 
 const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPortalProps) => {
   const [isNotesModalOpen, setIsNotesModalOpen] = useState(false);
+  const { user, userRole } = useAuth();
   
   const currentDate = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
@@ -55,13 +58,28 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
     <div className="min-h-screen bg-surface pb-20">
       {/* Header */}
       <div className="bg-surface-elevated border-b border-border px-4 py-4">
-        <div>
-          <h1 className="text-lg sm:text-xl font-semibold text-foreground">
-            Good Morning, {userName}
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-            {currentDate}
-          </p>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Avatar className="h-10 w-10">
+              <AvatarImage src="/placeholder-user.jpg" alt={user?.email} />
+              <AvatarFallback className="bg-primary text-primary-foreground">
+                {user?.email?.charAt(0).toUpperCase() || 'U'}
+              </AvatarFallback>
+            </Avatar>
+            <div>
+              <h1 className="text-lg sm:text-xl font-semibold text-foreground">
+                Good Morning, {userName}
+              </h1>
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                {currentDate}
+              </p>
+            </div>
+          </div>
+          {userRole && (
+            <Badge variant={userRole === 'admin' ? 'default' : 'secondary'} className="text-xs">
+              {userRole === 'admin' ? 'Admin' : 'User'}
+            </Badge>
+          )}
         </div>
       </div>
 
