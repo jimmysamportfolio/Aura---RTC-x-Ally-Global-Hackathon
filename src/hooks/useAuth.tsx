@@ -79,23 +79,23 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   };
 
   useEffect(() => {
-    // Set up auth state listener FIRST
+    // Set up auth state listener for active sessions only
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
-        setSession(session);
-        setUser(session?.user ?? null);
-        
-        if (session?.user) {
-          // Defer role and language fetching to prevent auth deadlock
-          setTimeout(async () => {
-            const [role, language] = await Promise.all([
-              fetchUserRole(session.user.id),
-              fetchUserLanguage(session.user.id)
-            ]);
-            setUserRole(role);
-            setUserLanguage(language);
-          }, 0);
-        } else {
+        if (event === 'SIGNED_IN' && session) {
+          setSession(session);
+          setUser(session.user);
+          
+          // Fetch user role and language
+          const [role, language] = await Promise.all([
+            fetchUserRole(session.user.id),
+            fetchUserLanguage(session.user.id)
+          ]);
+          setUserRole(role);
+          setUserLanguage(language);
+        } else if (event === 'SIGNED_OUT') {
+          setSession(null);
+          setUser(null);
           setUserRole(null);
           setUserLanguage(null);
         }
@@ -104,24 +104,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       }
     );
 
-    // THEN check for existing session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      
-      if (session?.user) {
-        setTimeout(async () => {
-          const [role, language] = await Promise.all([
-            fetchUserRole(session.user.id),
-            fetchUserLanguage(session.user.id)
-          ]);
-          setUserRole(role);
-          setUserLanguage(language);
-        }, 0);
-      }
-      
-      setLoading(false);
-    });
+    // Don't check for existing session since we want users to log in every time
+    setLoading(false);
 
     return () => subscription.unsubscribe();
   }, []);
@@ -200,6 +184,12 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         variant: "destructive",
       });
     }
+    
+    // Clear local state immediately
+    setSession(null);
+    setUser(null);
+    setUserRole(null);
+    setUserLanguage(null);
   };
 
   const updateUserLanguage = async (language: Language) => {

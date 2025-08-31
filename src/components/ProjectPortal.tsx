@@ -3,20 +3,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Bell, CheckCircle, FileText, ArrowRight, MoreHorizontal, Plus } from 'lucide-react';
-import NotesModal from './NotesModal';
+import { Bell, CheckCircle, FileText, LogOut } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 interface ProjectPortalProps {
   projectName: string;
   userName: string;
-  onNavigateToNotes: () => void;
 }
 
-const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPortalProps) => {
-  const [isNotesModalOpen, setIsNotesModalOpen] = useState(false);
-  const { user, userRole } = useAuth();
+const ProjectPortal = ({ projectName, userName }: ProjectPortalProps) => {
+  const { user, userRole, signOut } = useAuth();
   const { t } = useLanguage();
   
   const currentDate = new Date().toLocaleDateString('en-US', {
@@ -56,6 +53,10 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
     }
   ];
 
+  const handleSignOut = async () => {
+    await signOut();
+  };
+
   return (
     <div className="min-h-screen bg-surface pb-20">
       {/* Header */}
@@ -77,11 +78,22 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
               </p>
             </div>
           </div>
-          {userRole && (
-            <Badge variant={userRole === 'admin' ? 'default' : 'secondary'} className="text-xs">
-              {userRole === 'admin' ? 'Admin' : 'User'}
-            </Badge>
-          )}
+          <div className="flex items-center gap-3">
+            {userRole && (
+              <Badge variant={userRole === 'admin' ? 'default' : 'secondary'} className="text-xs">
+                {userRole === 'admin' ? 'Admin' : 'User'}
+              </Badge>
+            )}
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={handleSignOut}
+              className="flex items-center gap-2"
+            >
+              <LogOut className="w-4 h-4" />
+              {t('signout.button')}
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -154,8 +166,8 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
           </CardContent>
         </Card>
 
-        {/* Main Action Button */}
-        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={onNavigateToNotes}>
+        {/* Welcome Message */}
+        <Card>
           <CardContent className="p-6 text-center">
             <div className="flex flex-col items-center space-y-3">
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
@@ -163,37 +175,16 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-foreground mb-1">
-                  {t('portal.description')}
+                  {t('portal.welcome.message').replace('{projectName}', projectName)}
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Click here to start capturing your notes
+                  {t('portal.welcome.description')}
                 </p>
               </div>
-              <Button className="mt-2">
-                {t('portal.viewNotes')}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
             </div>
           </CardContent>
         </Card>
       </div>
-
-      {/* Floating Action Button */}
-      <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2">
-        <Button
-          onClick={() => setIsNotesModalOpen(true)}
-          size="icon"
-          className="w-14 h-14 rounded-full shadow-lg hover:shadow-xl transition-shadow"
-        >
-          <Plus size={20} />
-        </Button>
-      </div>
-
-      {/* Notes Modal */}
-      <NotesModal 
-        open={isNotesModalOpen} 
-        onOpenChange={setIsNotesModalOpen} 
-      />
     </div>
   );
 };

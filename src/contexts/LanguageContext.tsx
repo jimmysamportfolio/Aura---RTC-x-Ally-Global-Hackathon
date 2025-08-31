@@ -39,6 +39,9 @@ const translations = {
     'portal.welcome': 'Welcome to your project portal',
     'portal.description': 'Manage your notes and capture your ideas',
     'portal.viewNotes': 'View Notes',
+    'portal.welcome.message': 'Welcome to {projectName}',
+    'portal.welcome.description': 'Your project portal is ready. Use the sign out button above when you\'re done.',
+    'signout.button': 'Sign Out',
     
     // Notes
     'notes.title': 'Notes',
@@ -140,6 +143,9 @@ const translations = {
     'portal.welcome': 'សូមស្វាគមន៍មកកាន់ផ្លូវការគម្រោងរបស់អ្នក',
     'portal.description': 'គ្រប់គ្រងកំណត់ត្រានិងចាប់យកគំនិតរបស់អ្នក',
     'portal.viewNotes': 'មើលកំណត់ត្រា',
+    'portal.welcome.message': 'សូមស្វាគមន៍មកកាន់ {projectName}',
+    'portal.welcome.description': 'ផ្លូវការគម្រោងរបស់អ្នករួចរាល់។ ប្រើប្រាស់ប៊ូតុងចុះចេញខាងលើនៅពេលអ្នកបញ្ចប់។',
+    'signout.button': 'ចុះចេញ',
     
     // Notes
     'notes.title': 'កំណត់ត្រា',
@@ -199,7 +205,7 @@ const translations = {
     'metrics.safe.schooling': 'ការគាំទ្រការសិក្សាសុវត្ថិភាព',
     'metrics.university.scholarships': 'អាហារូបករណ៍សាកលវិទ្យាល័យ',
     'metrics.vocational.training': 'មជ្ឈមណ្ឌលបណ្តុះបណ្តាលវិជ្ជាជីវៈ',
-    'metrics.trauma.care': 'ការថែទាំងដែលដឹងអំពីភាពឈឺចាប់',
+    'metrics.trauma.care': 'ការថែទាំដែលដឹងអំពីភាពឈឺចាប់',
     'metrics.safe.homes': 'ការកាន់កាប់ផ្ទះសុវត្ថិភាព',
     'metrics.new.survivors': 'អ្នករស់រាន់ថ្មីដែលបានទទួលផ្តល់ជម្រក',
     'metrics.trauma.staff': 'បុគ្គលិកថែទាំភាពឈឺចាប់',
@@ -241,6 +247,9 @@ const translations = {
     'portal.welcome': 'आफ्नो प्रोजेक्ट पोर्टलमा स्वागत छ',
     'portal.description': 'आफ्ना नोटहरू व्यवस्थापन गर्नुहोस् र आफ्ना विचारहरू क्याप्चर गर्नुहोस्',
     'portal.viewNotes': 'नोटहरू हेर्नुहोस्',
+    'portal.welcome.message': '{projectName} मा स्वागत छ',
+    'portal.welcome.description': 'आफ्नो प्रोजेक्ट पोर्टल तयार छ। जब तपाईंले सक्नुभयो तब माथिको साइन आउट बटन प्रयोग गर्नुहोस्।',
+    'signout.button': 'साइन आउट',
     
     // Notes
     'notes.title': 'नोटहरू',
