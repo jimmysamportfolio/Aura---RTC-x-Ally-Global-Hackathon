@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLanguage } from '@/contexts/LanguageContext';
 import Header from '@/components/Header';
 import NoteTypeSelector from '@/components/NoteTypeSelector';
 import NoteInput from '@/components/NoteInput';
@@ -15,6 +16,7 @@ interface Note {
 }
 
 const Index = () => {
+  const { t } = useLanguage();
   const [selectedNoteType, setSelectedNoteType] = useState<'text' | 'voice' | 'photo' | 'video'>('text');
   const [notes, setNotes] = useState<Note[]>([]);
   const [currentView, setCurrentView] = useState<'portal' | 'notes'>('portal');
@@ -34,8 +36,8 @@ const Index = () => {
   if (currentView === 'portal') {
     return (
       <ProjectPortal 
-        projectName="Whitney Demo"
-        userName="Whitney Demo"
+        projectName={t('project.name')}
+        userName={t('user.name')}
         onNavigateToNotes={handleNavigateToNotes}
       />
     );

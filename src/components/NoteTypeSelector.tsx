@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Mic, Type, Camera, Video } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface NoteTypeSelectorProps {
   selectedType: 'text' | 'voice' | 'photo' | 'video';
@@ -8,11 +9,13 @@ interface NoteTypeSelectorProps {
 }
 
 const NoteTypeSelector = ({ selectedType, onTypeChange }: NoteTypeSelectorProps) => {
+  const { t } = useLanguage();
+  
   const noteTypes = [
-    { type: 'text' as const, icon: Type, label: 'Text' },
-    { type: 'voice' as const, icon: Mic, label: 'Voice' },
-    { type: 'photo' as const, icon: Camera, label: 'Photo' },
-    { type: 'video' as const, icon: Video, label: 'Video' },
+    { type: 'text' as const, icon: Type, label: t('notes.type.text') },
+    { type: 'voice' as const, icon: Mic, label: t('notes.type.voice') },
+    { type: 'photo' as const, icon: Camera, label: t('notes.type.photo') },
+    { type: 'video' as const, icon: Video, label: t('notes.type.video') },
   ];
 
   return (

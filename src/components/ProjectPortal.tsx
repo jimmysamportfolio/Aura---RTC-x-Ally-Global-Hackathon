@@ -6,6 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Bell, CheckCircle, FileText, ArrowRight, MoreHorizontal, Plus } from 'lucide-react';
 import NotesModal from './NotesModal';
 import { useAuth } from '@/hooks/useAuth';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface ProjectPortalProps {
   projectName: string;
@@ -16,6 +17,7 @@ interface ProjectPortalProps {
 const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPortalProps) => {
   const [isNotesModalOpen, setIsNotesModalOpen] = useState(false);
   const { user, userRole } = useAuth();
+  const { t } = useLanguage();
   
   const currentDate = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
@@ -68,7 +70,7 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
             </Avatar>
             <div>
               <h1 className="text-lg sm:text-xl font-semibold text-foreground">
-                Good Morning, {userName}
+                {t('portal.welcome')}, {userName}
               </h1>
               <p className="text-xs sm:text-sm text-muted-foreground">
                 {currentDate}
@@ -148,6 +150,29 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
                 <div className="bg-primary h-2 rounded-full" style={{ width: '65%' }}></div>
               </div>
               <p className="text-xs text-muted-foreground">65% Complete</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Main Action Button */}
+        <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={onNavigateToNotes}>
+          <CardContent className="p-6 text-center">
+            <div className="flex flex-col items-center space-y-3">
+              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+                <FileText className="text-primary" size={32} />
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  {t('portal.description')}
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  Click here to start capturing your notes
+                </p>
+              </div>
+              <Button className="mt-2">
+                {t('portal.viewNotes')}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
             </div>
           </CardContent>
         </Card>

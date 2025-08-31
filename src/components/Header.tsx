@@ -1,8 +1,16 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, LogOut, Crown } from 'lucide-react';
+import { ArrowLeft, LogOut, Crown, Globe } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { useLanguage, Language } from '@/contexts/LanguageContext';
+import { useLanguageSync } from '@/hooks/useLanguageSync';
 import { useNavigate } from 'react-router-dom';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 interface HeaderProps {
   onBackToPortal?: () => void;
@@ -10,10 +18,25 @@ interface HeaderProps {
 
 const Header = ({ onBackToPortal }: HeaderProps) => {
   const { signOut, user, userRole } = useAuth();
+  const { t, language } = useLanguage();
+  const { changeLanguage } = useLanguageSync();
   const navigate = useNavigate();
 
   const handleSignOut = async () => {
     await signOut();
+  };
+
+  const handleLanguageChange = async (newLanguage: Language) => {
+    await changeLanguage(newLanguage);
+  };
+
+  const getLanguageLabel = (lang: Language) => {
+    switch (lang) {
+      case 'en': return '🇺🇸 English';
+      case 'km': return '🇰🇭 ភាសាខ្មែរ';
+      case 'ne': return '🇳🇵 नेपाली';
+      default: return '🇺🇸 English';
+    }
   };
 
   return (
@@ -28,9 +51,30 @@ const Header = ({ onBackToPortal }: HeaderProps) => {
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
             <span className="text-primary-foreground font-bold text-lg">W</span>
           </div>
-          <h1 className="text-xl font-bold text-foreground">Whitney Demo</h1>
+          <h1 className="text-xl font-bold text-foreground">{t('project.name')}</h1>
         </div>
         <div className="flex items-center gap-4">
+          {/* Language Switcher */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="sm" className="flex items-center gap-2">
+                <Globe className="w-4 h-4" />
+                <span className="hidden sm:inline">{getLanguageLabel(language)}</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => handleLanguageChange('en')}>
+                🇺🇸 English
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleLanguageChange('km')}>
+                🇰🇭 ភាសាខ្មែរ
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleLanguageChange('ne')}>
+                🇳🇵 नेपाली
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           {userRole === 'admin' && (
             <Button
               variant="ghost"

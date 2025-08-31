@@ -13,6 +13,7 @@ import {
   Trash2 
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface NoteInputProps {
   type: 'text' | 'voice' | 'photo' | 'video';
@@ -26,6 +27,7 @@ const NoteInput = ({ type, onSave }: NoteInputProps) => {
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const handleStartRecording = () => {
     setIsRecording(true);
@@ -124,7 +126,7 @@ const NoteInput = ({ type, onSave }: NoteInputProps) => {
       <div className="space-y-4">
         {type === 'text' && (
           <Textarea
-            placeholder="Type your note here..."
+            placeholder={t('notes.input.placeholder')}
             value={textContent}
             onChange={(e) => setTextContent(e.target.value)}
             rows={6}
@@ -226,7 +228,7 @@ const NoteInput = ({ type, onSave }: NoteInputProps) => {
           size="lg"
         >
           <Plus className="w-4 h-4 mr-2" />
-          Save Note
+          {t('notes.save')}
         </Button>
       </div>
     </Card>
