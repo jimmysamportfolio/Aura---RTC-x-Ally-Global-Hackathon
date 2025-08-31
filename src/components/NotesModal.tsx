@@ -26,7 +26,6 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
   const [noteContent, setNoteContent] = useState('');
   const [selectedEvent, setSelectedEvent] = useState('');
   const [isRecording, setIsRecording] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
   const { toast } = useToast();
 
   // Placeholder events
@@ -37,14 +36,6 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
     { id: '4', name: 'Product Review' },
     { id: '5', name: 'Sprint Planning' },
   ];
-
-  useEffect(() => {
-    if (noteContent.length > 0 || isRecording) {
-      setIsExpanded(true);
-    } else {
-      setIsExpanded(false);
-    }
-  }, [noteContent, isRecording]);
 
   const handleSaveNote = () => {
     if (!noteContent.trim()) {
@@ -100,13 +91,12 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
       
       {/* Modal Container */}
       <div className="absolute inset-0 flex items-center justify-center p-4">
-        <div className={`
+        <div className="
           w-full max-w-2xl
           bg-background rounded-3xl shadow-xl
-          transition-all duration-500 ease-out
-          ${isExpanded ? 'h-[70vh]' : 'h-32'}
+          h-[70vh]
           flex flex-col
-        `}>
+        ">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-border flex-shrink-0">
           <div className="flex flex-col">
@@ -125,10 +115,7 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
         
         {/* Content */}
         <div className="flex-1 p-6 flex flex-col min-h-0">
-          <div className={`
-            flex flex-col space-y-4 h-full
-            ${isExpanded ? 'justify-start' : 'justify-center'}
-          `}>
+          <div className="flex flex-col space-y-4 h-full">
             {/* Event Selector */}
             <div className="w-full">
               <Select value={selectedEvent} onValueChange={setSelectedEvent}>
@@ -151,12 +138,11 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
                 placeholder="Ask anything"
                 value={noteContent}
                 onChange={(e) => setNoteContent(e.target.value)}
-                className={`
+                className="
                   w-full h-full resize-none border-2 rounded-2xl px-6 py-4 text-base 
                   placeholder:text-muted-foreground focus:border-primary
-                  transition-all duration-300
-                  ${isExpanded ? 'min-h-[200px]' : 'min-h-[80px]'}
-                `}
+                  min-h-[200px]
+                "
               />
               
               {/* Bottom Controls - positioned relative to textarea */}
