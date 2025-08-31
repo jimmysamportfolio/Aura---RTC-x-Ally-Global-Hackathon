@@ -105,21 +105,19 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
         </div>
         
         {/* Content */}
-        <div className="p-6 flex-1 flex items-center justify-center min-h-0">
-          <div className="relative w-full max-w-2xl mx-auto">
-            <div className="flex items-center justify-center min-h-[200px]">
-              <Textarea
-                placeholder="Ask anything"
-                value={noteContent}
-                onChange={(e) => setNoteContent(e.target.value)}
-                className={`
-                  w-full resize-none border-2 rounded-2xl px-6 py-4 text-base 
-                  placeholder:text-muted-foreground focus:border-primary
-                  transition-all duration-300
-                  ${isExpanded ? 'min-h-[300px]' : 'min-h-[80px]'}
-                `}
-              />
-            </div>
+        <div className="p-6 flex-1">
+          <div className="relative h-full flex flex-col justify-center">
+            <Textarea
+              placeholder="Ask anything"
+              value={noteContent}
+              onChange={(e) => setNoteContent(e.target.value)}
+              className={`
+                w-full resize-none border-2 rounded-2xl px-6 py-4 text-base 
+                placeholder:text-muted-foreground focus:border-primary
+                transition-all duration-300
+                ${isExpanded ? 'min-h-[300px]' : 'min-h-[80px]'}
+              `}
+            />
             
             {/* Bottom Controls */}
             <div className="absolute bottom-4 left-4 flex items-center space-x-2">
