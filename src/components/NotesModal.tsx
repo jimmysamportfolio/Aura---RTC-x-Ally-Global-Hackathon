@@ -91,7 +91,7 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50">
       {/* Background */}
       <div 
         className="absolute inset-0 bg-black/20"
@@ -99,13 +99,14 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
       />
       
       {/* Modal Container */}
-      <div className={`
-        relative w-full max-w-2xl mx-auto
-        bg-background rounded-3xl shadow-xl
-        transition-all duration-500 ease-out
-        ${isExpanded ? 'h-[70vh]' : 'h-32'}
-        flex flex-col
-      `}>
+      <div className="absolute inset-0 flex items-center justify-center p-4">
+        <div className={`
+          w-full max-w-2xl
+          bg-background rounded-3xl shadow-xl
+          transition-all duration-500 ease-out
+          ${isExpanded ? 'h-[70vh]' : 'h-32'}
+          flex flex-col
+        `}>
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-border flex-shrink-0">
           <div className="flex flex-col">
@@ -190,6 +191,7 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
             </div>
           </div>
         </div>
+              </div>
       </div>
     </div>
   );
