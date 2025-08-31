@@ -1,14 +1,9 @@
-import React, { useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { 
   Plus, 
   Mic, 
-  Camera, 
-  Video, 
-  Type,
   X,
   Send
 } from 'lucide-react';
@@ -22,7 +17,16 @@ interface NotesModalProps {
 const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
   const [noteContent, setNoteContent] = useState('');
   const [isRecording, setIsRecording] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (noteContent.length > 0 || isRecording) {
+      setIsExpanded(true);
+    } else {
+      setIsExpanded(false);
+    }
+  }, [noteContent, isRecording]);
 
   const handleSaveNote = () => {
     if (!noteContent.trim()) {
@@ -51,6 +55,14 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
     });
   };
 
+  const handleStopRecording = () => {
+    setIsRecording(false);
+    toast({
+      title: "Recording completed",
+      description: "Your voice note has been captured.",
+    });
+  };
+
   const handleAttachMedia = () => {
     toast({
       title: "Media attachment",
@@ -58,21 +70,51 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
     });
   };
 
+  if (!open) return null;
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl max-h-[80vh] p-0 overflow-hidden">
-        <DialogHeader className="px-6 py-4 border-b border-border">
-          <DialogTitle className="text-lg font-medium">Create Note</DialogTitle>
-        </DialogHeader>
+    <div className="fixed inset-0 z-50">
+      {/* Blurred Background */}
+      <div 
+        className="absolute inset-0 bg-black/20 backdrop-blur-sm"
+        onClick={() => onOpenChange(false)}
+      />
+      
+      {/* Modal Container */}
+      <div className={`
+        absolute bottom-0 left-0 right-0 bg-background rounded-t-3xl shadow-xl
+        transform transition-all duration-500 ease-out
+        ${isExpanded ? 'h-[70vh]' : 'h-32'}
+      `}>
+        {/* Header */}
+        <div className="flex items-center justify-between p-6 border-b border-border">
+          <h2 className="text-lg font-medium">Create Note</h2>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => onOpenChange(false)}
+            className="rounded-full p-2 h-8 w-8"
+          >
+            <X className="w-4 h-4" />
+          </Button>
+        </div>
         
-        <div className="p-6">
-          <div className="relative">
+        {/* Content */}
+        <div className="p-6 flex-1 overflow-hidden">
+          <div className="relative h-full">
             <Textarea
               placeholder="Ask anything"
               value={noteContent}
               onChange={(e) => setNoteContent(e.target.value)}
-              className="min-h-[120px] resize-none border-2 rounded-2xl px-6 py-4 text-base placeholder:text-muted-foreground focus:border-primary"
+              className={`
+                w-full resize-none border-2 rounded-2xl px-6 py-4 text-base 
+                placeholder:text-muted-foreground focus:border-primary
+                transition-all duration-300
+                ${isExpanded ? 'min-h-[300px]' : 'min-h-[80px]'}
+              `}
             />
+            
+            {/* Bottom Controls */}
             <div className="absolute bottom-4 left-4 flex items-center space-x-2">
               <Button
                 onClick={handleAttachMedia}
@@ -83,10 +125,12 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
                 <Plus className="w-4 h-4" />
               </Button>
             </div>
+            
             <div className="absolute bottom-4 right-4 flex items-center space-x-2">
               <Button
+                onClick={isRecording ? handleStopRecording : handleStartRecording}
                 size="sm"
-                variant="ghost"
+                variant={isRecording ? "destructive" : "ghost"}
                 className="rounded-full p-2 h-8 w-8"
               >
                 <Mic className="w-4 h-4" />
@@ -101,8 +145,8 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
             </div>
           </div>
         </div>
-      </DialogContent>
-    </Dialog>
+      </div>
+    </div>
   );
 };
 
