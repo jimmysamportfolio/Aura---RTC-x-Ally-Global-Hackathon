@@ -105,48 +105,53 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
         </div>
         
         {/* Content */}
-        <div className="p-6 flex-1">
-          <div className="relative h-full flex flex-col justify-center">
-            <Textarea
-              placeholder="Ask anything"
-              value={noteContent}
-              onChange={(e) => setNoteContent(e.target.value)}
-              className={`
-                w-full resize-none border-2 rounded-2xl px-6 py-4 text-base 
-                placeholder:text-muted-foreground focus:border-primary
-                transition-all duration-300
-                ${isExpanded ? 'min-h-[300px]' : 'min-h-[80px]'}
-              `}
-            />
-            
-            {/* Bottom Controls */}
-            <div className="absolute bottom-4 left-4 flex items-center space-x-2">
-              <Button
-                onClick={handleAttachMedia}
-                size="sm"
-                variant="ghost"
-                className="rounded-full p-2 h-8 w-8"
-              >
-                <Plus className="w-4 h-4" />
-              </Button>
-            </div>
-            
-            <div className="absolute bottom-4 right-4 flex items-center space-x-2">
-              <Button
-                onClick={isRecording ? handleStopRecording : handleStartRecording}
-                size="sm"
-                variant={isRecording ? "destructive" : "ghost"}
-                className="rounded-full p-2 h-8 w-8"
-              >
-                <Mic className="w-4 h-4" />
-              </Button>
-              <Button
-                onClick={handleSaveNote}
-                size="sm"
-                className="rounded-full p-2 h-8 w-8"
-              >
-                <Send className="w-4 h-4" />
-              </Button>
+        <div className="flex-1 relative">
+          <div className={`
+            absolute inset-0 flex items-center justify-center p-6
+            ${isExpanded ? 'items-start pt-6' : 'items-center'}
+          `}>
+            <div className="w-full relative">
+              <Textarea
+                placeholder="Ask anything"
+                value={noteContent}
+                onChange={(e) => setNoteContent(e.target.value)}
+                className={`
+                  w-full resize-none border-2 rounded-2xl px-6 py-4 text-base 
+                  placeholder:text-muted-foreground focus:border-primary
+                  transition-all duration-300
+                  ${isExpanded ? 'min-h-[300px]' : 'min-h-[80px]'}
+                `}
+              />
+              
+              {/* Bottom Controls */}
+              <div className="absolute bottom-4 left-4 flex items-center space-x-2">
+                <Button
+                  onClick={handleAttachMedia}
+                  size="sm"
+                  variant="ghost"
+                  className="rounded-full p-2 h-8 w-8"
+                >
+                  <Plus className="w-4 h-4" />
+                </Button>
+              </div>
+              
+              <div className="absolute bottom-4 right-4 flex items-center space-x-2">
+                <Button
+                  onClick={isRecording ? handleStopRecording : handleStartRecording}
+                  size="sm"
+                  variant={isRecording ? "destructive" : "ghost"}
+                  className="rounded-full p-2 h-8 w-8"
+                >
+                  <Mic className="w-4 h-4" />
+                </Button>
+                <Button
+                  onClick={handleSaveNote}
+                  size="sm"
+                  className="rounded-full p-2 h-8 w-8"
+                >
+                  <Send className="w-4 h-4" />
+                </Button>
+              </div>
             </div>
           </div>
         </div>
