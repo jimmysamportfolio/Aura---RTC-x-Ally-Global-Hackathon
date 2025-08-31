@@ -91,7 +91,7 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Background */}
       <div 
         className="absolute inset-0 bg-black/20"
@@ -100,13 +100,14 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
       
       {/* Modal Container */}
       <div className={`
-        absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl mx-auto
+        relative w-full max-w-2xl mx-auto
         bg-background rounded-3xl shadow-xl
         transition-all duration-500 ease-out
         ${isExpanded ? 'h-[70vh]' : 'h-32'}
+        flex flex-col
       `}>
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-border">
+        <div className="flex items-center justify-between p-6 border-b border-border flex-shrink-0">
           <div className="flex flex-col">
             <span className="text-sm text-muted-foreground">{format(new Date(), 'EEEE, MMMM d')}</span>
             <h2 className="text-lg font-medium">Create Note</h2>
@@ -122,41 +123,42 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
         </div>
         
         {/* Content */}
-        <div className="flex-1 relative">
+        <div className="flex-1 p-6 flex flex-col min-h-0">
           <div className={`
-            absolute inset-0 flex items-center justify-center p-6
-            ${isExpanded ? 'items-start pt-6' : 'items-center'}
+            flex flex-col space-y-4 h-full
+            ${isExpanded ? 'justify-start' : 'justify-center'}
           `}>
-            <div className="w-full relative space-y-4">
-              {/* Event Selector */}
-              <div className="w-full">
-                <Select value={selectedEvent} onValueChange={setSelectedEvent}>
-                  <SelectTrigger className="w-full rounded-2xl border-2 px-6 py-4 text-base">
-                    <SelectValue placeholder="Select an event (optional)" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {events.map((event) => (
-                      <SelectItem key={event.id} value={event.id}>
-                        {event.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+            {/* Event Selector */}
+            <div className="w-full">
+              <Select value={selectedEvent} onValueChange={setSelectedEvent}>
+                <SelectTrigger className="w-full rounded-2xl border-2 px-6 py-4 text-base">
+                  <SelectValue placeholder="Select an event (optional)" />
+                </SelectTrigger>
+                <SelectContent>
+                  {events.map((event) => (
+                    <SelectItem key={event.id} value={event.id}>
+                      {event.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
+            {/* Textarea Container */}
+            <div className="flex-1 relative">
               <Textarea
                 placeholder="Ask anything"
                 value={noteContent}
                 onChange={(e) => setNoteContent(e.target.value)}
                 className={`
-                  w-full resize-none border-2 rounded-2xl px-6 py-4 text-base 
+                  w-full h-full resize-none border-2 rounded-2xl px-6 py-4 text-base 
                   placeholder:text-muted-foreground focus:border-primary
                   transition-all duration-300
-                  ${isExpanded ? 'min-h-[250px]' : 'min-h-[80px]'}
+                  ${isExpanded ? 'min-h-[200px]' : 'min-h-[80px]'}
                 `}
               />
               
-              {/* Bottom Controls */}
+              {/* Bottom Controls - positioned relative to textarea */}
               <div className="absolute bottom-4 left-4 flex items-center space-x-2">
                 <Button
                   onClick={handleAttachMedia}
