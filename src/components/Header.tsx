@@ -1,12 +1,19 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, LogOut } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
 
 interface HeaderProps {
   onBackToPortal?: () => void;
 }
 
 const Header = ({ onBackToPortal }: HeaderProps) => {
+  const { signOut, user, userRole } = useAuth();
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
+
   return (
     <header className="bg-surface-elevated border-b border-border px-4 py-3 sm:px-6">
       <div className="flex items-center justify-between max-w-4xl mx-auto">
@@ -17,12 +24,24 @@ const Header = ({ onBackToPortal }: HeaderProps) => {
             </Button>
           )}
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-lg">A</span>
+            <span className="text-primary-foreground font-bold text-lg">W</span>
           </div>
-          <h1 className="text-xl font-bold text-foreground">Aura</h1>
+          <h1 className="text-xl font-bold text-foreground">Whitney Demo</h1>
         </div>
-        <div className="text-sm text-muted-foreground">
-          {new Date().toLocaleDateString()}
+        <div className="flex items-center gap-4">
+          <div className="text-sm text-muted-foreground text-right">
+            <div>{user?.email}</div>
+            <div className="text-xs">{userRole === 'admin' ? 'Admin' : 'User'}</div>
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleSignOut}
+            className="flex items-center gap-2"
+          >
+            <LogOut className="w-4 h-4" />
+            Sign Out
+          </Button>
         </div>
       </div>
     </header>
