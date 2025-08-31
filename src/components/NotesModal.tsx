@@ -105,8 +105,8 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
         </div>
         
         {/* Content */}
-        <div className="p-6 flex-1 overflow-hidden">
-          <div className="relative h-full">
+        <div className="p-6 flex-1 flex items-center justify-center">
+          <div className="relative w-full max-w-2xl">
             <Textarea
               placeholder="Ask anything"
               value={noteContent}
