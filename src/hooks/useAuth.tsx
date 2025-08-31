@@ -8,7 +8,7 @@ interface AuthContextType {
   session: Session | null;
   userRole: 'user' | 'admin' | null;
   loading: boolean;
-  signUp: (email: string, password: string, role?: 'user' | 'admin') => Promise<{ error: any }>;
+  signUp: (email: string, password: string) => Promise<{ error: any }>;
   signIn: (email: string, password: string) => Promise<{ error: any }>;
   signOut: () => Promise<void>;
 }
@@ -93,7 +93,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     return () => subscription.unsubscribe();
   }, []);
 
-  const signUp = async (email: string, password: string, role: 'user' | 'admin' = 'user') => {
+  const signUp = async (email: string, password: string) => {
     try {
       const redirectUrl = `${window.location.origin}/`;
       
@@ -101,10 +101,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         email,
         password,
         options: {
-          emailRedirectTo: redirectUrl,
-          data: {
-            role: role
-          }
+          emailRedirectTo: redirectUrl
         }
       });
 

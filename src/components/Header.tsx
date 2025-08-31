@@ -1,7 +1,8 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, LogOut } from 'lucide-react';
+import { ArrowLeft, LogOut, Crown } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { useNavigate } from 'react-router-dom';
 
 interface HeaderProps {
   onBackToPortal?: () => void;
@@ -9,6 +10,7 @@ interface HeaderProps {
 
 const Header = ({ onBackToPortal }: HeaderProps) => {
   const { signOut, user, userRole } = useAuth();
+  const navigate = useNavigate();
 
   const handleSignOut = async () => {
     await signOut();
@@ -29,6 +31,17 @@ const Header = ({ onBackToPortal }: HeaderProps) => {
           <h1 className="text-xl font-bold text-foreground">Whitney Demo</h1>
         </div>
         <div className="flex items-center gap-4">
+          {userRole === 'admin' && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate('/admin')}
+              className="flex items-center gap-2"
+            >
+              <Crown className="w-4 h-4" />
+              Admin
+            </Button>
+          )}
           <div className="text-sm text-muted-foreground text-right">
             <div>{user?.email}</div>
             <div className="text-xs">{userRole === 'admin' ? 'Admin' : 'User'}</div>

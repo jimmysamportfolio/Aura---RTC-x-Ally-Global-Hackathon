@@ -21,7 +21,6 @@ const Auth = () => {
   const [signUpEmail, setSignUpEmail] = useState('');
   const [signUpPassword, setSignUpPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [selectedRole, setSelectedRole] = useState<'user' | 'admin'>('user');
 
   // Redirect if already authenticated
   if (!loading && user) {
@@ -46,7 +45,7 @@ const Auth = () => {
     }
     
     setIsLoading(true);
-    await signUp(signUpEmail, signUpPassword, selectedRole);
+    await signUp(signUpEmail, signUpPassword); // Always creates user role
     setIsLoading(false);
   };
 
@@ -163,18 +162,6 @@ const Auth = () => {
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
                     />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="role">Role</Label>
-                    <Select value={selectedRole} onValueChange={(value: 'user' | 'admin') => setSelectedRole(value)}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select your role" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="user">General User</SelectItem>
-                        <SelectItem value="admin">Admin User</SelectItem>
-                      </SelectContent>
-                    </Select>
                   </div>
                   <Button 
                     type="submit" 
