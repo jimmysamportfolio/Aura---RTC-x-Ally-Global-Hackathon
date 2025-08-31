@@ -2,6 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { 
   Plus, 
   Mic, 
   X,
@@ -17,9 +24,19 @@ interface NotesModalProps {
 
 const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
   const [noteContent, setNoteContent] = useState('');
+  const [selectedEvent, setSelectedEvent] = useState('');
   const [isRecording, setIsRecording] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const { toast } = useToast();
+
+  // Placeholder events
+  const events = [
+    { id: '1', name: 'Weekly Team Meeting' },
+    { id: '2', name: 'Project Kickoff' },
+    { id: '3', name: 'Client Presentation' },
+    { id: '4', name: 'Product Review' },
+    { id: '5', name: 'Sprint Planning' },
+  ];
 
   useEffect(() => {
     if (noteContent.length > 0 || isRecording) {
@@ -110,7 +127,23 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
             absolute inset-0 flex items-center justify-center p-6
             ${isExpanded ? 'items-start pt-6' : 'items-center'}
           `}>
-            <div className="w-full relative">
+            <div className="w-full relative space-y-4">
+              {/* Event Selector */}
+              <div className="w-full">
+                <Select value={selectedEvent} onValueChange={setSelectedEvent}>
+                  <SelectTrigger className="w-full rounded-2xl border-2 px-6 py-4 text-base">
+                    <SelectValue placeholder="Select an event (optional)" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {events.map((event) => (
+                      <SelectItem key={event.id} value={event.id}>
+                        {event.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
               <Textarea
                 placeholder="Ask anything"
                 value={noteContent}
@@ -119,7 +152,7 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
                   w-full resize-none border-2 rounded-2xl px-6 py-4 text-base 
                   placeholder:text-muted-foreground focus:border-primary
                   transition-all duration-300
-                  ${isExpanded ? 'min-h-[300px]' : 'min-h-[80px]'}
+                  ${isExpanded ? 'min-h-[250px]' : 'min-h-[80px]'}
                 `}
               />
               
