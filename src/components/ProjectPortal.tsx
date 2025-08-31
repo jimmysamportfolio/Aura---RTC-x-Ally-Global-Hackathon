@@ -133,7 +133,7 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
       </div>
 
       {/* Floating Action Button */}
-      <div className="fixed bottom-6 right-6">
+      <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2">
         <Button
           onClick={onNavigateToNotes}
           size="icon"
