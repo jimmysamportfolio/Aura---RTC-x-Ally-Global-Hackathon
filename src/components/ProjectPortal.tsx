@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Bell, CheckCircle, FileText, ArrowRight, MoreHorizontal } from 'lucide-react';
+import { Bell, CheckCircle, FileText, ArrowRight, MoreHorizontal, Plus } from 'lucide-react';
+import NotesModal from './NotesModal';
 
 interface ProjectPortalProps {
   projectName: string;
@@ -11,6 +12,8 @@ interface ProjectPortalProps {
 }
 
 const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPortalProps) => {
+  const [isNotesModalOpen, setIsNotesModalOpen] = useState(false);
+  
   const currentDate = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
     year: 'numeric',
@@ -135,13 +138,19 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
       {/* Floating Action Button */}
       <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2">
         <Button
-          onClick={onNavigateToNotes}
+          onClick={() => setIsNotesModalOpen(true)}
           size="icon"
           className="w-14 h-14 rounded-full shadow-lg hover:shadow-xl transition-shadow"
         >
-          <FileText size={20} />
+          <Plus size={20} />
         </Button>
       </div>
+
+      {/* Notes Modal */}
+      <NotesModal 
+        open={isNotesModalOpen} 
+        onOpenChange={setIsNotesModalOpen} 
+      />
     </div>
   );
 };
