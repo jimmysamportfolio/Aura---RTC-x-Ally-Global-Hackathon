@@ -87,6 +87,49 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
             </CardContent>
           </Card>
         </div>
+
+        {/* Project Information */}
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center gap-2 text-base">
+              <FileText className="text-primary" size={18} />
+              Project: {projectName}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-0 space-y-3">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-1">
+                <p className="text-xs text-muted-foreground">Status</p>
+                <Badge variant="secondary" className="text-xs">In Progress</Badge>
+              </div>
+              <div className="space-y-1">
+                <p className="text-xs text-muted-foreground">Due Date</p>
+                <p className="text-sm font-medium">May 15, 2024</p>
+              </div>
+            </div>
+            <div className="space-y-1">
+              <p className="text-xs text-muted-foreground">Team Members</p>
+              <div className="flex gap-2">
+                <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
+                  <span className="text-xs font-medium text-primary">JD</span>
+                </div>
+                <div className="w-6 h-6 rounded-full bg-secondary/20 flex items-center justify-center">
+                  <span className="text-xs font-medium text-secondary-foreground">AS</span>
+                </div>
+                <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center">
+                  <span className="text-xs font-medium text-accent-foreground">MK</span>
+                </div>
+              </div>
+            </div>
+            <div className="space-y-1">
+              <p className="text-xs text-muted-foreground">Progress</p>
+              <div className="w-full bg-secondary rounded-full h-2">
+                <div className="bg-primary h-2 rounded-full" style={{ width: '65%' }}></div>
+              </div>
+              <p className="text-xs text-muted-foreground">65% Complete</p>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Floating Action Button */}
