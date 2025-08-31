@@ -74,9 +74,9 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
 
   return (
     <div className="fixed inset-0 z-50">
-      {/* Blurred Background */}
+      {/* Background */}
       <div 
-        className="absolute inset-0 bg-black/20 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/20"
         onClick={() => onOpenChange(false)}
       />
       
