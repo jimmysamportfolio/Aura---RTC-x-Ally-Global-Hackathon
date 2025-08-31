@@ -8,6 +8,7 @@ import {
   Send
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { format } from 'date-fns';
 
 interface NotesModalProps {
   open: boolean;
@@ -82,14 +83,17 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
       
       {/* Modal Container */}
       <div className={`
-        absolute bottom-4 left-1/2 transform -translate-x-1/2 w-full max-w-4xl mx-auto
+        absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl mx-auto
         bg-background rounded-3xl shadow-xl
         transition-all duration-500 ease-out
         ${isExpanded ? 'h-[70vh]' : 'h-32'}
       `}>
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-border">
-          <h2 className="text-lg font-medium">Create Note</h2>
+          <div className="flex flex-col">
+            <span className="text-sm text-muted-foreground">{format(new Date(), 'EEEE, MMMM d')}</span>
+            <h2 className="text-lg font-medium">Create Note</h2>
+          </div>
           <Button
             variant="ghost"
             size="sm"
