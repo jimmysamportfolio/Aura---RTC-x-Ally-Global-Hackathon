@@ -3,6 +3,7 @@ import Header from '@/components/Header';
 import NoteTypeSelector from '@/components/NoteTypeSelector';
 import NoteInput from '@/components/NoteInput';
 import NotesList from '@/components/NotesList';
+import ProjectPortal from '@/components/ProjectPortal';
 
 interface Note {
   id: string;
@@ -16,14 +17,33 @@ interface Note {
 const Index = () => {
   const [selectedNoteType, setSelectedNoteType] = useState<'text' | 'voice' | 'photo' | 'video'>('text');
   const [notes, setNotes] = useState<Note[]>([]);
+  const [currentView, setCurrentView] = useState<'portal' | 'notes'>('portal');
 
   const handleSaveNote = (note: Note) => {
     setNotes(prev => [note, ...prev]);
   };
 
+  const handleNavigateToNotes = () => {
+    setCurrentView('notes');
+  };
+
+  const handleBackToPortal = () => {
+    setCurrentView('portal');
+  };
+
+  if (currentView === 'portal') {
+    return (
+      <ProjectPortal 
+        projectName="Whitney Demo"
+        userName="Whitney Demo"
+        onNavigateToNotes={handleNavigateToNotes}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-surface">
-      <Header />
+      <Header onBackToPortal={handleBackToPortal} />
       
       <main className="max-w-4xl mx-auto">
         <div className="bg-surface-elevated border-b border-border">
