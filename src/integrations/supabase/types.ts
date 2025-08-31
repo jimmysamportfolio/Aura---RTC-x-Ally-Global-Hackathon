@@ -44,14 +44,84 @@ export type Database = {
         }
         Relationships: []
       }
+      project_file_access: {
+        Row: {
+          created_at: string
+          file_id: string
+          granted_by: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          file_id: string
+          granted_by: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          file_id?: string
+          granted_by?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_file_access_file_id_fkey"
+            columns: ["file_id"]
+            isOneToOne: false
+            referencedRelation: "project_files"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      project_files: {
+        Row: {
+          created_at: string
+          created_by: string
+          file_path: string
+          filename: string
+          id: string
+          project_name: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          file_path: string
+          filename: string
+          id?: string
+          project_name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          file_path?: string
+          filename?: string
+          id?: string
+          project_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      can_access_file: {
+        Args: { check_user_id?: string; file_id: string }
+        Returns: boolean
+      }
       get_user_role: {
         Args: { user_uuid?: string }
         Returns: Database["public"]["Enums"]["app_role"]
+      }
+      is_admin: {
+        Args: { check_user_id?: string }
+        Returns: boolean
       }
     }
     Enums: {
