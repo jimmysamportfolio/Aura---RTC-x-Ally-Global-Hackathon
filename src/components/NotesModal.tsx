@@ -82,8 +82,9 @@ const NotesModal = ({ open, onOpenChange }: NotesModalProps) => {
       
       {/* Modal Container */}
       <div className={`
-        absolute bottom-0 left-0 right-0 bg-background rounded-t-3xl shadow-xl
-        transform transition-all duration-500 ease-out
+        absolute bottom-4 left-1/2 transform -translate-x-1/2 w-full max-w-4xl mx-auto
+        bg-background rounded-3xl shadow-xl
+        transition-all duration-500 ease-out
         ${isExpanded ? 'h-[70vh]' : 'h-32'}
       `}>
         {/* Header */}
