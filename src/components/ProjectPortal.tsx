@@ -62,7 +62,7 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
         </div>
       </div>
 
-      <div className="px-4 py-4 space-y-4">
+      <div className="max-w-2xl mx-auto px-4 py-4 space-y-4">
         {/* Action Items */}
         <Card>
           <CardHeader className="pb-3">
