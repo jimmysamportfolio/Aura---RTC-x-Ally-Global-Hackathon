@@ -63,108 +63,30 @@ const ProjectPortal = ({ projectName, userName, onNavigateToNotes }: ProjectPort
       </div>
 
       <div className="max-w-2xl mx-auto px-4 py-4 space-y-4">
-        {/* Action Items */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <CheckCircle className="text-primary" size={18} />
-              Awaiting Your Action
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0">
-            {actionItems.length > 0 ? (
-              <div className="space-y-2">
-                {actionItems.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center justify-between p-3 rounded-lg border border-border hover:bg-accent/50 transition-colors"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
-                      <span className="text-sm font-medium">{item.title}</span>
-                    </div>
-                    <Badge 
-                      variant={item.priority === 'high' ? 'destructive' : 'secondary'}
-                      className="text-xs"
-                    >
-                      {item.priority}
-                    </Badge>
-                  </div>
-                ))}
+        {/* Action Items & Announcements Side by Side */}
+        <div className="grid grid-cols-2 gap-4">
+          {/* Action Items */}
+          <Card className="cursor-pointer hover:shadow-md transition-shadow">
+            <CardContent className="p-4 text-center">
+              <div className="flex flex-col items-center space-y-2">
+                <CheckCircle className="text-primary" size={24} />
+                <div className="text-2xl font-bold text-foreground">{actionItems.length}</div>
+                <div className="text-sm font-medium text-foreground">Awaiting Your Action</div>
               </div>
-            ) : (
-              <div className="text-center py-6">
-                <p className="text-muted-foreground text-sm">You're all caught up on your tasks.</p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
 
-        {/* Announcements */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center justify-between text-base">
-              <div className="flex items-center gap-2">
-                <Bell className="text-primary" size={18} />
-                Announcements
+          {/* Announcements */}
+          <Card className="cursor-pointer hover:shadow-md transition-shadow">
+            <CardContent className="p-4 text-center">
+              <div className="flex flex-col items-center space-y-2">
+                <Bell className="text-primary" size={24} />
+                <div className="text-2xl font-bold text-foreground">{announcements.length}</div>
+                <div className="text-sm font-medium text-foreground">Announcements</div>
               </div>
-              <Badge variant="secondary" className="text-xs">
-                {announcements.length} of 2
-              </Badge>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0 space-y-3">
-            {announcements.map((announcement) => (
-              <div
-                key={announcement.id}
-                className="p-3 rounded-lg bg-primary/5 border border-primary/20"
-              >
-                <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <Bell size={12} className="text-primary" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-medium text-sm text-foreground">
-                      {announcement.title}
-                    </h4>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {announcement.content}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-
-        {/* Your Top Apps */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Your Top Apps</CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0 space-y-2">
-            <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer">
-              <div className="w-6 h-6 rounded bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
-                <span className="text-white text-xs font-bold">F</span>
-              </div>
-              <span className="text-sm font-medium">Finances</span>
-            </div>
-            
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/10 border border-primary/20 cursor-pointer">
-              <div className="w-6 h-6 rounded bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground text-xs font-bold">A</span>
-              </div>
-              <span className="text-sm font-medium">Academics</span>
-            </div>
-            
-            <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer">
-              <div className="w-6 h-6 rounded bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center">
-                <span className="text-white text-xs font-bold">P</span>
-              </div>
-              <span className="text-sm font-medium">Personal Information</span>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
       </div>
 
       {/* Floating Action Button */}
